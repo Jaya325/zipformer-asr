@@ -1,0 +1,45 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & secrets
+venv/
+.venv/
+.env
+.env.*
+
+# Checkpoints & weights
+checkpoints/
+checkpoints*/
+weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Datasets, logs & TensorBoard runs
+data/
+logs/
+runs/
+*.log
+*.pid
+*.jsonl
+*.parquet
+*.wav
+*.flac
+*.mp3
+
+# Local background runner scripts
+scripts/run_bg.sh
+start_training.sh
+stop_training.sh
+start_app.sh
+run_forever.sh
+fix_vram_and_manifests.sh
+
+# OS / IDE / Gradio artifacts
+.gradio/
+.DS_Store
+.vscode/

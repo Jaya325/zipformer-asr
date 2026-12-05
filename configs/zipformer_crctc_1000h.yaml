@@ -1,0 +1,83 @@
+project_name: "ZipformerV2-CRCTC-IndianEnglish-1150h"
+seed: 42
+
+data:
+  sample_rate: 16000
+  n_mels: 80
+  win_length: 400
+  hop_length: 160
+  n_fft: 512
+  min_duration: 0.6
+  max_duration: 15.0
+  manifest_dir: "data/manifests"
+  noise_dir: "data/noise_rir"
+  shard_cache_dir: "data/shard_cache"
+  max_cached_shards_per_worker: 3
+  target_epoch_hours: 1000.0
+  hf_parquet_sources:
+    - repo_id: "openslr/librispeech_asr"
+      subfolder_patterns: ["all/train.clean.100", "all/train.clean.360", "all/train.other.500", "clean/train.100", "clean/train.360", "other/train.500"]
+      weight: 0.72
+      desc: "LibriSpeech 960h Core English"
+    - repo_id: "warisqr007/GAPS"
+      subfolder_patterns: ["data/indictts", "data/l2arctic"]
+      weight: 0.14
+      desc: "IndicTTS Pan-India English & L2 Accented English"
+    - repo_id: "warisqr007/GAPS-nptel"
+      subfolder_patterns: ["data/train"]
+      max_shards: 35
+      weight: 0.08
+      desc: "NPTEL Indian IIT Technical English Lectures"
+    - repo_id: "edinburghcstr/ami"
+      subfolder_patterns: ["ihm/train"]
+      weight: 0.04
+      desc: "AMI Real Meeting Conversational Speech"
+    - repo_id: "distil-whisper/earnings21"
+      subfolder_patterns: ["full/test"]
+      weight: 0.02
+      desc: "Earnings21 Real-World Financial Accented Speech"
+
+augmentation:
+  speed_perturb: true
+  vtlp_prob: 0.35
+  noise_prob: 0.40
+  snr_min_db: 5.0
+  snr_max_db: 22.0
+  freq_mask_num: 2
+  freq_mask_width: 24
+  time_mask_num: 5
+  time_mask_width: 40
+  max_time_mask_ratio: 0.22
+
+model:
+  n_mels: 80
+  vocab_size: 29
+  downsample_factors: [1, 2, 4, 8, 4, 2]
+  encoder_dims: [160, 200, 240, 288, 240, 200]
+  num_layers: [2, 2, 2, 3, 2, 2]
+  num_heads: [4, 4, 4, 8, 4, 4]
+  ffn_dims: [384, 480, 576, 688, 576, 480]
+  cnn_kernel_sizes: [31, 31, 15, 15, 15, 31]
+  dropout: 0.1
+
+cr_ctc:
+  enabled: true
+  kl_weight: 0.20
+
+training:
+  epochs: 30
+  batch_size: 10
+  grad_accum_steps: 4
+  num_workers: 4
+  lr: 0.0008
+  min_lr: 0.00001
+  weight_decay: 0.01
+  warmup_steps: 6000
+  max_steps: 180000
+  max_grad_norm: 1.0
+  use_bfloat16: true
+  log_every_steps: 50
+  save_every_steps: 500
+  val_every_steps: 500
+  checkpoint_dir: "checkpoints"
+  tensorboard_dir: "logs/tensorboard/main_run"

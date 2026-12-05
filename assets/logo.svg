@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 72" width="350" height="55" role="img" aria-label="Zipformer-CR-CTC ASR">
+  <defs>
+    <linearGradient id="zg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <!-- U-Net multi-scale encoder pulse glyph (1x -> 2x -> 4x -> 8x -> 4x -> 2x) -->
+  <rect x="8"  y="28" width="5" height="16" rx="2.5" fill="url(#zg)"/>
+  <rect x="17" y="18" width="5" height="36" rx="2.5" fill="url(#zg)"/>
+  <rect x="26" y="10" width="5" height="52" rx="2.5" fill="url(#zg)"/>
+  <rect x="35" y="4"  width="5" height="64" rx="2.5" fill="url(#zg)"/>
+  <rect x="44" y="10" width="5" height="52" rx="2.5" fill="url(#zg)"/>
+  <rect x="53" y="18" width="5" height="36" rx="2.5" fill="url(#zg)"/>
+  <rect x="62" y="28" width="5" height="16" rx="2.5" fill="url(#zg)"/>
+  <text x="80" y="46" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="800" fill="url(#zg)">Zipformer-CR-CTC</text>
+</svg>
